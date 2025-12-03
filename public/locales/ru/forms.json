@@ -1,0 +1,42 @@
+{
+  "loginEmailPlaceholder": "Введите email",
+  "loginEmailRequired": "Почта обязательна",
+  "loginPasswordPlaceholder": "Введите пароль",
+  "loginPasswordRequired": "Пароль обязателен",
+  "loginCancel": "Отмена",
+  "loginSubmit": "Войти",
+
+  "registerEmailPlaceholder": "Введите email",
+  "registerEmailRequired": "Почта обязательна",
+  "registerEmailInvalid": "Некорректный email",
+  "registerPasswordPlaceholder": "Введите пароль",
+  "registerPasswordRequired": "Пароль обязателен",
+  "registerPasswordMin": "Пароль должен быть не менее 6 символов",
+  "registerConfirmPasswordPlaceholder": "Подтвердите пароль",
+  "registerConfirmPasswordRequired": "Пароль для подтверждения обязателен",
+  "registerConfirmPasswordMismatch": "Пароли не совпадают",
+  "registerCancel": "Отмена",
+  "registerSubmit": "Зарегистрироваться",
+
+  "ingredientNamePlaceholder": "Введите название ингредиента",
+  "ingredientNameRequired": "Название обязательно",
+  "ingredientCategoryPlaceholder": "Категория",
+  "ingredientUnitPlaceholder": "Ед. изм.",
+  "ingredientPricePlaceholder": "Цена",
+  "ingredientPriceRequired": "Цена обязательна",
+  "ingredientPricePositive": "Цена должна быть положительной",
+  "ingredientDescriptionPlaceholder": "Введите описание (необязательно)",
+  "ingredientSubmit": "Добавить ингредиент",
+
+  "recipeNamePlaceholder": "Введите название рецепта",
+  "recipeNameRequired": "Название обязательно",
+  "recipeDescriptionPlaceholder": "Введите описание (необязательно)",
+  "recipeImagePlaceholder": "URL изображения (необязательно)",
+  "recipeIngredientPlaceholder": "Выберите ингредиент",
+  "recipeQuantityPlaceholder": "Количество",
+  "recipeQuantityPositive": "Количество должно быть больше 0",
+  "recipeSubmitCreate": "Добавить рецепт",
+  "recipeSubmitUpdate": "Сохранить изменения"
+}
+
+

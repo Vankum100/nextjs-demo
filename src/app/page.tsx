@@ -4,15 +4,19 @@ import RecipeCard from "@/components/common/recipe-card";
 import { useRecipeStore } from "@/store/recipe.store";
 import { Button } from "@heroui/react";
 import Link from "next/link";
+import { useI18n } from "@/providers/i18n-provider";
 
 export default function Home() {
   const { recipes, isLoading, error } = useRecipeStore();
+  const { recipes: recipesTranslations } = useI18n();
 
   return (
     <>
       <div className="flex w-full justify-center items-center mb-4">
         <Link href="/recipes/new">
-          <Button color="primary">Добавить рецепт</Button>
+          <Button color="primary">
+            {recipesTranslations?.addRecipe ?? "Добавить рецепт"}
+          </Button>
         </Link>
       </div>
 

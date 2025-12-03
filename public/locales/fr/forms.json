@@ -1,0 +1,42 @@
+{
+  "loginEmailPlaceholder": "Entrez l'e-mail",
+  "loginEmailRequired": "L'e-mail est requis",
+  "loginPasswordPlaceholder": "Entrez le mot de passe",
+  "loginPasswordRequired": "Le mot de passe est requis",
+  "loginCancel": "Annuler",
+  "loginSubmit": "Se connecter",
+
+  "registerEmailPlaceholder": "Entrez l'e-mail",
+  "registerEmailRequired": "L'e-mail est requis",
+  "registerEmailInvalid": "E-mail invalide",
+  "registerPasswordPlaceholder": "Entrez le mot de passe",
+  "registerPasswordRequired": "Le mot de passe est requis",
+  "registerPasswordMin": "Le mot de passe doit contenir au moins 6 caractères",
+  "registerConfirmPasswordPlaceholder": "Confirmez le mot de passe",
+  "registerConfirmPasswordRequired": "La confirmation du mot de passe est requise",
+  "registerConfirmPasswordMismatch": "Les mots de passe ne correspondent pas",
+  "registerCancel": "Annuler",
+  "registerSubmit": "S'inscrire",
+
+  "ingredientNamePlaceholder": "Entrez le nom de l'ingrédient",
+  "ingredientNameRequired": "Le nom est requis",
+  "ingredientCategoryPlaceholder": "Catégorie",
+  "ingredientUnitPlaceholder": "Unité",
+  "ingredientPricePlaceholder": "Prix",
+  "ingredientPriceRequired": "Le prix est requis",
+  "ingredientPricePositive": "Le prix doit être positif",
+  "ingredientDescriptionPlaceholder": "Entrez la description (facultatif)",
+  "ingredientSubmit": "Ajouter un ingrédient",
+
+  "recipeNamePlaceholder": "Entrez le nom de la recette",
+  "recipeNameRequired": "Le nom est requis",
+  "recipeDescriptionPlaceholder": "Entrez la description (facultatif)",
+  "recipeImagePlaceholder": "URL de l'image (facultatif)",
+  "recipeIngredientPlaceholder": "Sélectionnez un ingrédient",
+  "recipeQuantityPlaceholder": "Quantité",
+  "recipeQuantityPositive": "La quantité doit être supérieure à 0",
+  "recipeSubmitCreate": "Ajouter une recette",
+  "recipeSubmitUpdate": "Enregistrer les modifications"
+}
+
+

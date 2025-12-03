@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/UI/layout/header";
+import Footer from "@/components/UI/layout/footer";
 import { Providers } from "@/providers/provider";
 import { siteConfig } from "@/config/site.config";
 import { layoutConfig } from "@/config/layout.config";
@@ -9,6 +10,8 @@ import { SessionProvider } from "next-auth/react";
 import { auth } from "@/auth/auth";
 import AppLoader from "@/hoc/app-loader";
 import Title from "@/components/UI/layout/title";
+import { cookies } from "next/headers";
+import type { LanguageCode } from "@/types/i18n";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,9 +34,16 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const session = await auth();
+  const cookieStore = await cookies();
+  const cookieLang = cookieStore.get("lang")?.value as LanguageCode | undefined;
+
+  const lang: LanguageCode =
+    cookieLang === "en" || cookieLang === "ru" || cookieLang === "fr"
+      ? cookieLang
+      : "en";
 
   return (
-    <html lang="en">
+    <html lang={lang}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
@@ -51,12 +61,7 @@ export default async function RootLayout({
                   </main>
                 </div>
 
-                <footer
-                  className={`w-full flex items-center justify-center py-3`}
-                  style={{ height: layoutConfig.footerHeight }}
-                >
-                  <p>{siteConfig.description}</p>
-                </footer>
+                <Footer />
               </div>
             </AppLoader>
           </SessionProvider>

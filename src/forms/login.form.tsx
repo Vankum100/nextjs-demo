@@ -3,6 +3,7 @@
 import { signInWithCredentials } from "@/actions/sign-in";
 import { Button, Form, Input } from "@heroui/react";
 import { useState } from "react";
+import { useI18n } from "@/providers/i18n-provider";
 
 interface IProps {
   onClose: () => void;
@@ -14,6 +15,7 @@ const LoginForm = ({ onClose }: IProps) => {
     password: "",
     confirmPassword: ""
   });
+  const { forms } = useI18n();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,7 +33,7 @@ const LoginForm = ({ onClose }: IProps) => {
         aria-label="Email"
         isRequired
         name="email"
-        placeholder="Введите email"
+        placeholder={forms?.loginEmailPlaceholder ?? "Введите email"}
         type="email"
         value={formData.email}
         classNames={{
@@ -40,14 +42,14 @@ const LoginForm = ({ onClose }: IProps) => {
         }}
         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
         validate={(value) => {
-          if (!value) return "Почта обязательна";
+          if (!value) return forms?.loginEmailRequired ?? "Почта обязательна";
           return null;
         }}
       />
       <Input
         isRequired
         name="password"
-        placeholder="Введите пароль"
+        placeholder={forms?.loginPasswordPlaceholder ?? "Введите пароль"}
         type="password"
         value={formData.password}
         classNames={{
@@ -56,17 +58,17 @@ const LoginForm = ({ onClose }: IProps) => {
         }}
         onChange={(e) => setFormData({ ...formData, password: e.target.value })}
         validate={(value) => {
-          if (!value) return "Пароль обязателен";
+          if (!value) return forms?.loginPasswordRequired ?? "Пароль обязателен";
           return null;
         }}
       />
 
       <div className="flex w-[100%]  gap-4 items-center pt-8 justify-end">
         <Button variant="light" onPress={onClose}>
-          Отмена
+          {forms?.loginCancel ?? "Отмена"}
         </Button>
         <Button color="primary" type="submit">
-          Войти
+          {forms?.loginSubmit ?? "Войти"}
         </Button>
       </div>
     </Form>

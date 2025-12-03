@@ -6,6 +6,7 @@ import { useIngredientStore } from "@/store/ingredient.store";
 import { useRecipeStore } from "@/store/recipe.store";
 import { IRecipe } from "@/types/recipe";
 import { useRouter } from "next/navigation";
+import { useI18n } from "@/providers/i18n-provider";
 
 interface RecipeFormProps {
   initialRecipe?: IRecipe;
@@ -45,6 +46,7 @@ const RecipeForm = ({ initialRecipe }: RecipeFormProps) => {
   const { ingredients } = useIngredientStore();
   const { addRecipe, updateRecipe } = useRecipeStore();
   const [isPending, startTransition] = useTransition();
+  const { forms } = useI18n();
 
   const router = useRouter();
 
@@ -98,7 +100,7 @@ const RecipeForm = ({ initialRecipe }: RecipeFormProps) => {
       <Input
         isRequired
         name="name"
-        placeholder="Введите название рецепта"
+        placeholder={forms?.recipeNamePlaceholder ?? "Введите название рецепта"}
         type="text"
         value={formData.name}
         classNames={{
@@ -106,12 +108,17 @@ const RecipeForm = ({ initialRecipe }: RecipeFormProps) => {
           input: "text-sm focus:outline-none"
         }}
         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-        validate={(value) => (!value ? "Название обязательно" : null)}
+        validate={(value) =>
+          !value ? forms?.recipeNameRequired ?? "Название обязательно" : null
+        }
       />
 
       <Input
         name="description"
-        placeholder="Введите описание (необязательно)"
+        placeholder={
+          forms?.recipeDescriptionPlaceholder ??
+          "Введите описание (необязательно)"
+        }
         type="text"
         value={formData.description}
         classNames={{
@@ -124,7 +131,9 @@ const RecipeForm = ({ initialRecipe }: RecipeFormProps) => {
       />
       <Input
         name="imageUrl"
-        placeholder="URL изображения (необязательно)"
+        placeholder={
+          forms?.recipeImagePlaceholder ?? "URL изображения (необязательно)"
+        }
         type="url"
         value={formData.imageUrl}
         classNames={{
@@ -140,7 +149,9 @@ const RecipeForm = ({ initialRecipe }: RecipeFormProps) => {
             <Select
               isRequired
               name={`ingredient_${index}`}
-              placeholder="Выберите ингредиент"
+              placeholder={
+                forms?.recipeIngredientPlaceholder ?? "Выберите ингредиент"
+              }
               selectedKeys={field.ingredientId ? [field.ingredientId] : []}
               classNames={{
                 trigger: "bg-default-100 w-full",
@@ -161,7 +172,7 @@ const RecipeForm = ({ initialRecipe }: RecipeFormProps) => {
             <Input
               isRequired
               name={`quantity_${index}`}
-              placeholder="Количество"
+              placeholder={forms?.recipeQuantityPlaceholder ?? "Количество"}
               type="number"
               value={field.quantity !== null ? field.quantity.toString() : ""}
               classNames={{
@@ -178,7 +189,8 @@ const RecipeForm = ({ initialRecipe }: RecipeFormProps) => {
               }
               validate={(value) =>
                 !value || parseFloat(value) <= 0
-                  ? "Количество должно быть больше 0"
+                  ? forms?.recipeQuantityPositive ??
+                    "Количество должно быть больше 0"
                   : null
               }
             />
@@ -208,7 +220,9 @@ const RecipeForm = ({ initialRecipe }: RecipeFormProps) => {
 
       <div className="flex w-full items-center justify-end mt-4">
         <Button color="primary" type="submit" isLoading={isPending}>
-          {initialRecipe ? "Сохранить изменения" : "Добавить рецепт"}
+          {initialRecipe
+            ? forms?.recipeSubmitUpdate ?? "Сохранить изменения"
+            : forms?.recipeSubmitCreate ?? "Добавить рецепт"}
         </Button>
       </div>
     </Form>

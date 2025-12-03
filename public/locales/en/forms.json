@@ -1,0 +1,42 @@
+{
+  "loginEmailPlaceholder": "Enter email",
+  "loginEmailRequired": "Email is required",
+  "loginPasswordPlaceholder": "Enter password",
+  "loginPasswordRequired": "Password is required",
+  "loginCancel": "Cancel",
+  "loginSubmit": "Login",
+
+  "registerEmailPlaceholder": "Enter email",
+  "registerEmailRequired": "Email is required",
+  "registerEmailInvalid": "Invalid email",
+  "registerPasswordPlaceholder": "Enter password",
+  "registerPasswordRequired": "Password is required",
+  "registerPasswordMin": "Password must be at least 6 characters",
+  "registerConfirmPasswordPlaceholder": "Confirm password",
+  "registerConfirmPasswordRequired": "Confirmation password is required",
+  "registerConfirmPasswordMismatch": "Passwords do not match",
+  "registerCancel": "Cancel",
+  "registerSubmit": "Register",
+
+  "ingredientNamePlaceholder": "Enter ingredient name",
+  "ingredientNameRequired": "Name is required",
+  "ingredientCategoryPlaceholder": "Category",
+  "ingredientUnitPlaceholder": "Unit",
+  "ingredientPricePlaceholder": "Price",
+  "ingredientPriceRequired": "Price is required",
+  "ingredientPricePositive": "Price must be positive",
+  "ingredientDescriptionPlaceholder": "Enter description (optional)",
+  "ingredientSubmit": "Add ingredient",
+
+  "recipeNamePlaceholder": "Enter recipe name",
+  "recipeNameRequired": "Name is required",
+  "recipeDescriptionPlaceholder": "Enter description (optional)",
+  "recipeImagePlaceholder": "Image URL (optional)",
+  "recipeIngredientPlaceholder": "Select ingredient",
+  "recipeQuantityPlaceholder": "Quantity",
+  "recipeQuantityPositive": "Quantity must be greater than 0",
+  "recipeSubmitCreate": "Add recipe",
+  "recipeSubmitUpdate": "Save changes"
+}
+
+

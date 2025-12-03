@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "eda.ru"
+      },
+      {
+        protocol: "https",
+        hostname: "eda.rambler.ru"
       }
     ]
   }

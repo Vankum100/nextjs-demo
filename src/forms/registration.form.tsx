@@ -3,6 +3,7 @@
 import { registerUser } from "@/actions/register";
 import { Button, Form, Input } from "@heroui/react";
 import { useState } from "react";
+import { useI18n } from "@/providers/i18n-provider";
 
 interface IProps {
   onClose: () => void;
@@ -14,6 +15,7 @@ const RegistrationForm = ({ onClose }: IProps) => {
     password: "",
     confirmPassword: ""
   });
+  const { forms } = useI18n();
 
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -33,7 +35,7 @@ const RegistrationForm = ({ onClose }: IProps) => {
         aria-label="Email"
         isRequired
         name="email"
-        placeholder="Введите email"
+        placeholder={forms?.registerEmailPlaceholder ?? "Введите email"}
         type="email"
         value={formData.email}
         classNames={{
@@ -42,15 +44,16 @@ const RegistrationForm = ({ onClose }: IProps) => {
         }}
         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
         validate={(value) => {
-          if (!value) return "Почта обязательна";
-          if (!validateEmail(value)) return "Некорректный email";
+          if (!value) return forms?.registerEmailRequired ?? "Почта обязательна";
+          if (!validateEmail(value))
+            return forms?.registerEmailInvalid ?? "Некорректный email";
           return null;
         }}
       />
       <Input
         isRequired
         name="password"
-        placeholder="Введите пароль"
+        placeholder={forms?.registerPasswordPlaceholder ?? "Введите пароль"}
         type="password"
         value={formData.password}
         classNames={{
@@ -59,15 +62,22 @@ const RegistrationForm = ({ onClose }: IProps) => {
         }}
         onChange={(e) => setFormData({ ...formData, password: e.target.value })}
         validate={(value) => {
-          if (!value) return "Пароль обязателен";
-          if (value.length < 6) return "Пароль должен быть не менее 6 символов";
+          if (!value)
+            return forms?.registerPasswordRequired ?? "Пароль обязателен";
+          if (value.length < 6)
+            return (
+              forms?.registerPasswordMin ??
+              "Пароль должен быть не менее 6 символов"
+            );
           return null;
         }}
       />
       <Input
         isRequired
         name="confirmPassword"
-        placeholder="Подтвердите пароль"
+        placeholder={
+          forms?.registerConfirmPasswordPlaceholder ?? "Подтвердите пароль"
+        }
         type="password"
         value={formData.confirmPassword}
         classNames={{
@@ -78,18 +88,25 @@ const RegistrationForm = ({ onClose }: IProps) => {
           setFormData({ ...formData, confirmPassword: e.target.value })
         }
         validate={(value) => {
-          if (!value) return "Пароль для подтверждения обязателен";
-          if (value !== formData.password) return "Пароли не совпадают";
+          if (!value)
+            return (
+              forms?.registerConfirmPasswordRequired ??
+              "Пароль для подтверждения обязателен"
+            );
+          if (value !== formData.password)
+            return (
+              forms?.registerConfirmPasswordMismatch ?? "Пароли не совпадают"
+            );
           return null;
         }}
       />
 
       <div className="flex w-[100%]  gap-4 items-center pt-8 justify-end">
         <Button variant="light" onPress={onClose}>
-          Отмена
+          {forms?.registerCancel ?? "Отмена"}
         </Button>
         <Button color="primary" type="submit">
-          Зарегистрироваться
+          {forms?.registerSubmit ?? "Зарегистрироваться"}
         </Button>
       </div>
     </Form>

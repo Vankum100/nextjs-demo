@@ -17,6 +17,8 @@ import LoginModal from "../modals/login.modal";
 import { useState } from "react";
 import { signOutFunc } from "@/actions/sign-out";
 import { useAuthStore } from "@/store/auth.store";
+import { LanguageSwitcher } from "./language-switcher";
+import { useI18n } from "@/providers/i18n-provider";
 
 export const Logo = () => {
   return (
@@ -34,6 +36,7 @@ export default function Header() {
   const pathname = usePathname();
 
   const { isAuth, session, status, setAuthState } = useAuthStore();
+  const { common, sections, branding } = useI18n();
 
   const [isRegistrationOpen, setIsRegistrationOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
@@ -59,6 +62,13 @@ export default function Header() {
       .map((item) => {
         const isActive = pathname === item.href;
 
+        let label = item.label;
+        if (sections) {
+          if (item.href === "/") label = sections.recipes;
+          if (item.href === "/ingredients") label = sections.ingredients;
+          if (item.href === "/about") label = sections.aboutUs;
+        }
+
         return (
           <NavbarItem key={item.href}>
             <Link
@@ -72,7 +82,7 @@ export default function Header() {
               transition-border
               duration-200`}
             >
-              {item.label}
+              {label}
             </Link>
           </NavbarItem>
         );
@@ -84,7 +94,9 @@ export default function Header() {
       <NavbarBrand>
         <Link href="/" className="flex gap-1">
           <Logo />
-          <p className="font-bold text-inherit">{siteConfig.title}</p>
+          <p className="font-bold text-inherit">
+            {branding?.tatarCuisine ?? siteConfig.title}
+          </p>
         </Link>
       </NavbarBrand>
 
@@ -92,8 +104,14 @@ export default function Header() {
         {getNavItems()}
       </NavbarContent>
 
-      <NavbarContent justify="end">
-        {isAuth && <p>Привет, {session?.user?.email}!</p>}
+      <NavbarContent justify="end" className="items-center gap-4">
+        <LanguageSwitcher />
+
+        {isAuth && (
+          <p>
+            {(common?.hello ?? "Привет")}, {session?.user?.email}!
+          </p>
+        )}
 
         {status === "loading" ? (
           <p>Загрузка...</p>
@@ -107,7 +125,7 @@ export default function Header() {
                 variant="flat"
                 onPress={() => setIsLoginOpen(true)}
               >
-                Логин
+                {common?.login ?? "Логин"}
               </Button>
             </NavbarItem>
             <NavbarItem>
@@ -118,7 +136,7 @@ export default function Header() {
                 variant="flat"
                 onPress={() => setIsRegistrationOpen(true)}
               >
-                Регистрация
+                {common?.register ?? "Регистрация"}
               </Button>
             </NavbarItem>
           </>
@@ -131,7 +149,7 @@ export default function Header() {
               variant="flat"
               onPress={handleSignOut}
             >
-              Выйти
+              {common?.logout ?? "Выйти"}
             </Button>
           </NavbarItem>
         )}

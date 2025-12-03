@@ -4,6 +4,7 @@ import { CATEGORY_OPTIONS, UNIT_OPTIONS } from "@/constants/select-options";
 import { useIngredientStore } from "@/store/ingredient.store";
 import { Button, Form, Input, Select, SelectItem } from "@heroui/react";
 import { useState, useTransition } from "react";
+import { useI18n } from "@/providers/i18n-provider";
 
 const initialState = {
   name: "",
@@ -18,6 +19,7 @@ const IngredientForm = () => {
   const [formData, setFormData] = useState(initialState);
   const { addIngredient } = useIngredientStore();
   const [isPending, startTransition] = useTransition();
+  const { forms } = useI18n();
 
   const handleSubmit = async (formData: FormData) => {
     startTransition(async () => {
@@ -40,7 +42,9 @@ const IngredientForm = () => {
       <Input
         isRequired
         name="name"
-        placeholder="Введите название ингредиента"
+        placeholder={
+          forms?.ingredientNamePlaceholder ?? "Введите название ингредиента"
+        }
         type="text"
         value={formData.name}
         classNames={{
@@ -49,7 +53,8 @@ const IngredientForm = () => {
         }}
         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
         validate={(value) => {
-          if (!value) return "Название обязательно";
+          if (!value)
+            return forms?.ingredientNameRequired ?? "Название обязательно";
           return null;
         }}
       />
@@ -59,7 +64,9 @@ const IngredientForm = () => {
           <Select
             isRequired
             name="category"
-            placeholder="Категория"
+            placeholder={
+              forms?.ingredientCategoryPlaceholder ?? "Категория"
+            }
             selectedKeys={formData.category ? [formData.category] : []}
             classNames={{
               trigger: "bg-default-100 w-full",
@@ -82,7 +89,7 @@ const IngredientForm = () => {
           <Select
             isRequired
             name="unit"
-            placeholder="Ед. изм."
+            placeholder={forms?.ingredientUnitPlaceholder ?? "Ед. изм."}
             selectedKeys={formData.unit ? [formData.unit] : []}
             classNames={{
               trigger: "bg-default-100 w-full",
@@ -103,7 +110,7 @@ const IngredientForm = () => {
           <Input
             isRequired
             name="pricePerUnit"
-            placeholder="Цена"
+            placeholder={forms?.ingredientPricePlaceholder ?? "Цена"}
             type="number"
             value={
               formData.pricePerUnit !== null
@@ -124,10 +131,14 @@ const IngredientForm = () => {
               </span>
             }
             validate={(value) => {
-              if (!value) return "Цена обязательна";
+              if (!value)
+                return forms?.ingredientPriceRequired ?? "Цена обязательна";
               const num = parseFloat(value);
               if (isNaN(num) || num < 0)
-                return "Цена должна быть положительной";
+                return (
+                  forms?.ingredientPricePositive ??
+                  "Цена должна быть положительной"
+                );
               return null;
             }}
           />
@@ -136,7 +147,10 @@ const IngredientForm = () => {
 
       <Input
         name="description"
-        placeholder="Введите описание (необязательно)"
+        placeholder={
+          forms?.ingredientDescriptionPlaceholder ??
+          "Введите описание (необязательно)"
+        }
         type="text"
         value={formData.description}
         classNames={{
@@ -150,7 +164,7 @@ const IngredientForm = () => {
 
       <div className="flex w-full items-center justify-end">
         <Button color="primary" type="submit" isLoading={isPending}>
-          Добавить ингредиент
+          {forms?.ingredientSubmit ?? "Добавить ингредиент"}
         </Button>
       </div>
     </Form>
